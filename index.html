@@ -266,11 +266,10 @@
           </div>
 
           <!-- SPLIT SCREEN LAYOUT CONTAINER (Strictly 2 Columns for Left-Right layout!) -->
-          <!-- We changed the grid from lg:grid-cols-2 to grid-cols-2 to force side-by-side even on zoomed PID screen resolutions -->
           <div class="grid grid-cols-2 gap-6 items-stretch">
             
             <!-- LEFT HALF: KELOMPOK MERAH -->
-            <div class="border-2 border-brandRed-500/30 rounded-2xl p-4 bg-brandRed-600/[0.02] flex flex-col gap-4">
+            <div id="container-merah" class="border-2 border-brandRed-500/30 rounded-2xl p-4 bg-brandRed-600/[0.02] flex flex-col gap-4 relative transition-all">
               <div class="flex items-center justify-between border-b border-brandRed-500/20 pb-2">
                 <span class="font-outfit font-extrabold text-sm text-brandRed-400 tracking-wider flex items-center gap-2">
                   <span class="w-2.5 h-2.5 rounded-full bg-brandRed-500 animate-pulse"></span>
@@ -278,13 +277,26 @@
                 </span>
                 <span class="text-[10px] text-slate-400 italic">Playground Kiri</span>
               </div>
+              
               <div id="gameplay-area-merah" class="flex-grow flex flex-col justify-start items-center">
                 <!-- Injected via JS -->
+              </div>
+
+              <!-- Dedicated Submit Button for Kelompok Merah -->
+              <button onclick="submitGroupAnswer('merah')" id="btn-submit-merah" class="w-full mt-2 py-3 rounded-xl bg-brandRed-600 hover:bg-brandRed-500 text-white font-outfit font-bold text-xs tracking-wider transition-all duration-200 flex items-center justify-center gap-2 shadow-lg shadow-brandRed-600/10">
+                <i class="fa-solid fa-circle-check"></i>
+                PERIKSA TIM MERAH
+              </button>
+
+              <!-- Locked Overlay for Merah -->
+              <div id="lock-merah" class="absolute inset-0 bg-slate-950/80 rounded-2xl flex flex-col items-center justify-center gap-2 opacity-0 pointer-events-none transition-all duration-300 z-30">
+                <div id="lock-icon-merah" class="w-12 h-12 rounded-full flex items-center justify-center text-xl text-white"></div>
+                <span id="lock-text-merah" class="font-bold text-sm text-white">Selesai Menilai</span>
               </div>
             </div>
 
             <!-- RIGHT HALF: KELOMPOK PUTIH -->
-            <div class="border-2 border-slate-700/60 rounded-2xl p-4 bg-slate-900/[0.1] flex flex-col gap-4">
+            <div id="container-putih" class="border-2 border-slate-700/60 rounded-2xl p-4 bg-slate-900/[0.1] flex flex-col gap-4 relative transition-all">
               <div class="flex items-center justify-between border-b border-slate-700/60 pb-2">
                 <span class="font-outfit font-extrabold text-sm text-slate-100 tracking-wider flex items-center gap-2">
                   <span class="w-2.5 h-2.5 rounded-full bg-slate-100 animate-pulse"></span>
@@ -292,30 +304,38 @@
                 </span>
                 <span class="text-[10px] text-slate-400 italic">Playground Kanan</span>
               </div>
+              
               <div id="gameplay-area-putih" class="flex-grow flex flex-col justify-start items-center">
                 <!-- Injected via JS -->
+              </div>
+
+              <!-- Dedicated Submit Button for Kelompok Putih -->
+              <button onclick="submitGroupAnswer('putih')" id="btn-submit-putih" class="w-full mt-2 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-outfit font-bold text-xs tracking-wider transition-all duration-200 flex items-center justify-center gap-2 shadow-lg shadow-slate-800/10">
+                <i class="fa-solid fa-circle-check"></i>
+                PERIKSA TIM PUTIH
+              </button>
+
+              <!-- Locked Overlay for Putih -->
+              <div id="lock-putih" class="absolute inset-0 bg-slate-950/80 rounded-2xl flex flex-col items-center justify-center gap-2 opacity-0 pointer-events-none transition-all duration-300 z-30">
+                <div id="lock-icon-putih" class="w-12 h-12 rounded-full flex items-center justify-center text-xl text-white"></div>
+                <span id="lock-text-putih" class="font-bold text-sm text-white">Selesai Menilai</span>
               </div>
             </div>
 
           </div>
 
-          <!-- Footer Actions & Controls -->
-          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-800/80">
-            <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-start">
-              <button onclick="prevMission()" id="btn-prev" class="px-4 py-2.5 rounded-xl border border-slate-800 hover:bg-slate-800 hover:text-white text-slate-400 text-xs font-bold transition-all duration-200 flex items-center gap-2">
-                <i class="fa-solid fa-arrow-left"></i>
-                Sebelumnya
-              </button>
-              <button onclick="nextMission()" id="btn-next" class="px-4 py-2.5 rounded-xl border border-slate-800 hover:bg-slate-800 hover:text-white text-slate-400 text-xs font-bold transition-all duration-200 flex items-center gap-2">
-                Lewati Langkah
-                <i class="fa-solid fa-arrow-right"></i>
-              </button>
-            </div>
-
-            <!-- Central Submit / Score Evaluator -->
-            <button onclick="checkMissionAnswer()" id="btn-action-main" class="w-full sm:w-auto px-10 py-4 rounded-xl bg-gradient-to-r from-brandRed-600 to-rose-600 hover:from-brandRed-500 hover:to-rose-500 text-white font-outfit font-extrabold text-sm tracking-widest shadow-lg shadow-brandRed-500/20 hover:shadow-brandRed-500/40 transition-all duration-200 flex items-center justify-center gap-2.5">
-              <i class="fa-solid fa-circle-check"></i>
-              PERIKSA JAWABAN KEDUA TIM
+          <!-- Footer Navigation (Main evaluation is handled by group buttons) -->
+          <div class="flex items-center justify-between gap-4 pt-4 border-t border-slate-800/80">
+            <button onclick="prevMission()" id="btn-prev" class="px-4 py-2.5 rounded-xl border border-slate-800 hover:bg-slate-800 hover:text-white text-slate-400 text-xs font-bold transition-all duration-200 flex items-center gap-2">
+              <i class="fa-solid fa-arrow-left"></i>
+              Sebelumnya
+            </button>
+            <span id="central-sync-status" class="text-xs text-slate-500 font-mono italic">
+              Menunggu penyelesaian kedua kelompok...
+            </span>
+            <button onclick="nextMission()" id="btn-next" class="px-4 py-2.5 rounded-xl border border-slate-800 hover:bg-slate-800 hover:text-white text-slate-400 text-xs font-bold transition-all duration-200 flex items-center gap-2">
+              Lewati Langkah
+              <i class="fa-solid fa-arrow-right"></i>
             </button>
           </div>
 
@@ -480,6 +500,10 @@
     let timerInterval = null;
     let timerIsRunning = false;
 
+    // Track status per group for the current mission
+    let isGroupEvaluated = { merah: false, putih: false };
+    let groupResults = { merah: null, putih: null }; // true/false
+
     // Tap-to-Place helpers (separating targets)
     let selectedElementForPlacing = null;
 
@@ -620,13 +644,20 @@
       updateProgressBar();
       selectedElementForPlacing = null; 
 
+      // Reset team evaluation states
+      isGroupEvaluated = { merah: false, putih: false };
+      groupResults = { merah: null, putih: null };
+
+      // Hide both overlays
+      hideLockOverlay('merah');
+      hideLockOverlay('putih');
+
       const iconContainer = document.getElementById('mission-icon-container');
       const titleEl = document.getElementById('mission-title');
       const instructEl = document.getElementById('mission-instructions');
       const tipEl = document.getElementById('mission-tip');
       const gameplayAreaMerah = document.getElementById('gameplay-area-merah');
       const gameplayAreaPutih = document.getElementById('gameplay-area-putih');
-      const mainBtn = document.getElementById('btn-action-main');
 
       iconContainer.innerText = currentMissionIndex + 1;
       
@@ -635,10 +666,8 @@
         ? "px-4 py-2.5 rounded-xl border border-slate-800 text-slate-600 cursor-not-allowed text-xs font-bold transition-all duration-200 flex items-center gap-2" 
         : "px-4 py-2.5 rounded-xl border border-slate-800 hover:bg-slate-800 hover:text-white text-slate-400 text-xs font-bold transition-all duration-200 flex items-center gap-2";
 
+      document.getElementById('central-sync-status').innerText = "Menunggu penyelesaian kedua kelompok...";
       updateScoreboardDisplay();
-
-      mainBtn.className = "w-full sm:w-auto px-10 py-4 rounded-xl bg-gradient-to-r from-brandRed-600 to-rose-600 hover:from-brandRed-500 hover:to-rose-500 text-white font-outfit font-extrabold text-sm tracking-widest shadow-lg shadow-brandRed-500/20 hover:shadow-brandRed-500/40 transition-all duration-200 flex items-center justify-center gap-2.5";
-      mainBtn.innerText = "PERIKSA JAWABAN KEDUA TIM";
 
       // Render respective columns
       switch(currentMissionIndex) {
@@ -768,19 +797,19 @@
             <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Detail Kebijakan</span>
             <div id="${team}-pool-m2" class="flex flex-col gap-2 p-2.5 rounded-xl bg-slate-900/50 border border-slate-800 min-h-[90px]" ondragover="allowDrop(event)" ondrop="handleDropInPool(event)">
               
-              <div draggable="true" ondragstart="handleDragStart(event)" onclick="handleCardClick(this)" id="${team}-m2-src-1" data-match="1" class="relative bg-slate-800 border border-slate-700/50 p-2 rounded-lg text-xs font-bold cursor-grab hover:bg-slate-750 transition-all flex items-center gap-2 shadow pr-8">
+              <div draggable="true" ondragstart="handleDragStart(event)" onclick="handleCardClick(this)" id="${team}-m2-src-1" data-match="1" class="relative bg-slate-800 border border-slate-700/50 p-2 rounded-lg text-xs font-bold cursor-grab hover:bg-slate-755 transition-all flex items-center gap-2 shadow pr-8">
                 <i class="fa-solid fa-users text-brandRed-400 flex-shrink-0"></i> Terdiri dari Ketua, Sarpras, dan Teknisi/Operator TIK
               </div>
               
-              <div draggable="true" ondragstart="handleDragStart(event)" onclick="handleCardClick(this)" id="${team}-m2-src-2" data-match="2" class="relative bg-slate-800 border border-slate-700/50 p-2 rounded-lg text-xs font-bold cursor-grab hover:bg-slate-750 transition-all flex items-center gap-2 shadow pr-8">
+              <div draggable="true" ondragstart="handleDragStart(event)" onclick="handleCardClick(this)" id="${team}-m2-src-2" data-match="2" class="relative bg-slate-800 border border-slate-700/50 p-2 rounded-lg text-xs font-bold cursor-grab hover:bg-slate-755 transition-all flex items-center gap-2 shadow pr-8">
                 <i class="fa-solid fa-ban text-brandBlue-400 flex-shrink-0"></i> Mengatur hak akses dan melarang instalasi aplikasi bajakan
               </div>
 
-              <div draggable="true" ondragstart="handleDragStart(event)" onclick="handleCardClick(this)" id="${team}-m2-src-3" data-match="3" class="relative bg-slate-800 border border-slate-700/50 p-2 rounded-lg text-xs font-bold cursor-grab hover:bg-slate-750 transition-all flex items-center gap-2 shadow pr-8">
+              <div draggable="true" ondragstart="handleDragStart(event)" onclick="handleCardClick(this)" id="${team}-m2-src-3" data-match="3" class="relative bg-slate-800 border border-slate-700/50 p-2 rounded-lg text-xs font-bold cursor-grab hover:bg-slate-755 transition-all flex items-center gap-2 shadow pr-8">
                 <i class="fa-solid fa-clipboard-list text-emerald-400 flex-shrink-0"></i> Prosedur teknis persiapan, penggunaan, & pasca-penggunaan
               </div>
 
-              <div draggable="true" ondragstart="handleDragStart(event)" onclick="handleCardClick(this)" id="${team}-m2-src-4" data-match="4" class="relative bg-slate-800 border border-slate-700/50 p-2 rounded-lg text-xs font-bold cursor-grab hover:bg-slate-750 transition-all flex items-center gap-2 shadow pr-8">
+              <div draggable="true" ondragstart="handleDragStart(event)" onclick="handleCardClick(this)" id="${team}-m2-src-4" data-match="4" class="relative bg-slate-800 border border-slate-700/50 p-2 rounded-lg text-xs font-bold cursor-grab hover:bg-slate-755 transition-all flex items-center gap-2 shadow pr-8">
                 <i class="fa-solid fa-book text-amber-400 flex-shrink-0"></i> Menyusun jadwal pemakaian rutin dan buku kunjungan guru
               </div>
 
@@ -903,7 +932,7 @@
 
             <div class="flex flex-col gap-1 p-2 rounded-lg bg-slate-900 border border-slate-800">
               <span class="text-[10px] font-bold text-slate-400 flex items-center gap-1"><i class="fa-solid fa-vault text-amber-400"></i> Brankas Khusus</span>
-              <div id="${team}-m4-target-brankas" data-match-target="brankas" class="min-h-[45px] p-1.5 rounded-lg border-dashed border-slate-800 bg-slate-950/40 flex flex-wrap gap-1.5 relative" ondragover="allowDrop(event)" ondrop="handleDropInTarget(event)" onclick="handleTargetClick(this)"></div>
+              <div id="${team}-m4-target-brankas" data-match-target="brankas" class="min-h-[45px] p-1.5 rounded-lg border border-dashed border-slate-800 bg-slate-950/40 flex flex-wrap gap-1.5 relative" ondragover="allowDrop(event)" ondrop="handleDropInTarget(event)" onclick="handleTargetClick(this)"></div>
             </div>
 
             <div class="flex flex-col gap-1 p-2 rounded-lg bg-slate-900 border border-slate-800">
@@ -985,7 +1014,7 @@
                 Membuat presentasi interaktif, video, modul digital, dan lembar kerja online
               </div>
 
-              <div draggable="true" ondragstart="handleDragStart(event)" onclick="handleCardClick(this)" id="${team}-m6-src-3" data-match="manajemen" class="relative bg-slate-800 border border-slate-700/50 p-2 rounded-lg text-xs font-bold cursor-grab hover:bg-slate-750 transition-all text-emerald-400 pr-8">
+              <div draggable="true" ondragstart="handleDragStart(event)" onclick="handleCardClick(this)" id="${team}-m6-src-3" data-match="manajemen" class="relative bg-slate-800 border border-slate-700/50 p-2 rounded-lg text-xs font-bold cursor-grab hover:bg-slate-755 transition-all text-emerald-400 pr-8">
                 Mengintegrasikan data materi ke dalam cloud storage agar mudah diakses
               </div>
 
@@ -1120,7 +1149,7 @@
     // TOUCH ACCESSIBILITY (TAP & PLACE ENGINE)
     // ==========================================
     function handleCardClick(element) {
-      // Prevent running if already nested
+      // Prevent running if already nested inside a target container
       if (element.parentNode.id.includes('target')) return;
 
       playSynthesizerSound('click');
@@ -1277,67 +1306,81 @@
 
 
     // ==========================================
-    // DUAL TEAM EVALUATION & AUTOMATIC NEXT
+    // INDEPENDENT EVALUATION SYSTEM
     // ==========================================
-    function checkMissionAnswer() {
-      let isMerahCorrect = false;
-      let isPutihCorrect = false;
+    function submitGroupAnswer(team) {
+      if (isGroupEvaluated[team]) return;
 
-      // --- GRADING MERAH SIDE ---
-      isMerahCorrect = gradeTeamMission('merah');
+      playSynthesizerSound('click');
+      let isCorrect = gradeTeamMission(team);
 
-      // --- GRADING PUTIH SIDE ---
-      isPutihCorrect = gradeTeamMission('putih');
+      isGroupEvaluated[team] = true;
+      groupResults[team] = isCorrect;
 
-      // Score additions
-      if (isMerahCorrect) {
-        scores.merah += 10;
+      // Play Sound Feedback instantly for the group
+      if (isCorrect) {
+        playSynthesizerSound('correct');
+        scores[team] += 10;
         triggerSingleConfettiBurst();
-      }
-      if (isPutihCorrect) {
-        scores.putih += 10;
-        triggerSingleConfettiBurst();
+        showFeedbackAlert("JAWABAN BENAR!", `Kelompok ${team === 'merah' ? 'Merah' : 'Putih'} berhasil mendapatkan +10 poin!`, "success");
+      } else {
+        playSynthesizerSound('wrong');
+        showFeedbackAlert("JAWABAN SALAH!", `Susunan Kelompok ${team === 'merah' ? 'Merah' : 'Putih'} kurang tepat.`, "danger");
       }
 
       updateScoreboardDisplay();
+      showLockOverlay(team, isCorrect);
 
-      // Sounds & Alert feedbacks
-      if (isMerahCorrect || isPutihCorrect) {
-        playSynthesizerSound('correct');
+      // Check if both teams are evaluated to automatically advance
+      if (isGroupEvaluated.merah && isGroupEvaluated.putih) {
+        const syncLabel = document.getElementById('central-sync-status');
+        syncLabel.innerHTML = `
+          <span class="text-emerald-400 font-bold animate-pulse">
+            <i class="fa-solid fa-circle-nodes"></i> KEDUA TIM SELESAI! Menyiapkan Langkah Berikutnya...
+          </span>
+        `;
+
+        // Automatically trigger next slide transition after 2.5 seconds
+        setTimeout(() => {
+          nextMission();
+        }, 2500);
       } else {
-        playSynthesizerSound('wrong');
+        // One team is waiting for the other
+        const syncLabel = document.getElementById('central-sync-status');
+        const waitingFor = !isGroupEvaluated.merah ? 'Merah' : 'Putih';
+        syncLabel.innerHTML = `
+          <span class="text-amber-400 animate-pulse font-semibold">
+            <i class="fa-solid fa-hourglass-half"></i> Menunggu Kelompok ${waitingFor} menyelesaikan kuis...
+          </span>
+        `;
       }
-
-      // Display the Split Screen Round Results
-      let roundSummaryText = "";
-      if (isMerahCorrect && isPutihCorrect) {
-        roundSummaryText = "🎉 Sempurna! Kedua tim berhasil menjawab benar (+10 Poin).";
-      } else if (isMerahCorrect && !isPutihCorrect) {
-        roundSummaryText = "🔴 Kelompok Merah BENAR (+10 Poin), Kelompok Putih kurang tepat.";
-      } else if (!isMerahCorrect && isPutihCorrect) {
-        roundSummaryText = "🔵 Kelompok Putih BENAR (+10 Poin), Kelompok Merah kurang tepat.";
-      } else {
-        roundSummaryText = "❌ Kedua kelompok kurang tepat. Terus asah pemahaman Anda!";
-      }
-
-      showFeedbackAlert(
-        `HASIL LANGKAH ${currentMissionIndex + 1}:`, 
-        `${roundSummaryText} Membuka tantangan berikutnya secara otomatis...`, 
-        (isMerahCorrect || isPutihCorrect) ? 'success' : 'danger'
-      );
-
-      // Disable action buttons temporarily to prevent double submission
-      const mainBtn = document.getElementById('btn-action-main');
-      mainBtn.disabled = true;
-      mainBtn.innerText = "MENYIAPKAN MISI BERIKUTNYA...";
-      mainBtn.className = "w-full sm:w-auto px-10 py-4 rounded-xl bg-slate-800 text-slate-500 cursor-not-allowed text-sm font-outfit font-extrabold tracking-widest flex items-center justify-center gap-2";
-
-      // AUTOMATIC TRANSITION (2.5 Seconds delay)
-      setTimeout(() => {
-        mainBtn.disabled = false;
-        nextMission();
-      }, 2500);
     }
+
+    function showLockOverlay(team, isCorrect) {
+      const lockOverlay = document.getElementById(`lock-${team}`);
+      const lockIcon = document.getElementById(`lock-icon-${team}`);
+      const lockText = document.getElementById(`lock-text-${team}`);
+
+      lockOverlay.classList.remove('opacity-0', 'pointer-events-none');
+      lockOverlay.classList.add('opacity-100');
+
+      if (isCorrect) {
+        lockIcon.className = "w-12 h-12 rounded-full bg-emerald-500 flex items-center justify-center text-xl text-white shadow-lg shadow-emerald-500/20";
+        lockIcon.innerHTML = '<i class="fa-solid fa-check"></i>';
+        lockText.innerText = "Selesai (Benar!)";
+      } else {
+        lockIcon.className = "w-12 h-12 rounded-full bg-rose-500 flex items-center justify-center text-xl text-white shadow-lg shadow-rose-500/20";
+        lockIcon.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+        lockText.innerText = "Selesai (Salah!)";
+      }
+    }
+
+    function hideLockOverlay(team) {
+      const lockOverlay = document.getElementById(`lock-${team}`);
+      lockOverlay.classList.add('opacity-0', 'pointer-events-none');
+      lockOverlay.classList.remove('opacity-100');
+    }
+
 
     // Modular evaluation per team playground
     function gradeTeamMission(team) {
@@ -1506,6 +1549,7 @@
       }
     }
 
+    // Confetti Fanfare
     function triggerInfiniteConfetti() {
       if (typeof confetti !== 'undefined') {
         const duration = 6 * 1000;
